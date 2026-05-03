@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bella Vista Restaurant</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{--primary:#c8a96e;--dark:#1a1a1a;--light:#f9f6f0;}
+body{font-family:'Segoe UI',sans-serif;color:#333;}
+a{text-decoration:none;color:inherit;}
+nav{position:sticky;top:0;width:100%;z-index:999;background:rgba(26,26,26,0.97);padding:1rem 2rem;display:flex;justify-content:space-between;align-items:center;}
+.logo{color:var(--primary);font-size:1.4rem;font-weight:700;letter-spacing:2px;}
+.nav-links{display:flex;gap:2rem;list-style:none;}
+.nav-links a{color:#fff;font-size:0.9rem;transition:color 0.3s;}
+.nav-links a:hover{color:var(--primary);}
+.hero{height:480px;background:linear-gradient(rgba(0,0,0,0.62),rgba(0,0,0,0.62)),url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200')center/cover;display:flex;align-items:center;justify-content:center;text-align:center;}
+.hero-content{color:#fff;}
+.hero-content p{color:var(--primary);letter-spacing:4px;font-size:0.85rem;text-transform:uppercase;margin-bottom:1rem;}
+.hero-content h1{font-size:3rem;font-weight:700;margin-bottom:1rem;line-height:1.2;}
+.hero-content span{color:var(--primary);}
+.hero-content small{display:block;color:#ccc;margin-bottom:2rem;font-size:0.95rem;}
+.btn{background:var(--primary);color:#fff;padding:0.8rem 2rem;border:none;font-size:0.95rem;cursor:pointer;letter-spacing:1px;transition:background 0.3s;}
+.btn:hover{background:#b8944e;}
+.btn-outline{background:transparent;border:2px solid var(--primary);color:var(--primary);padding:0.75rem 2rem;font-size:0.95rem;cursor:pointer;letter-spacing:1px;margin-left:1rem;transition:all 0.3s;}
+.btn-outline:hover{background:var(--primary);color:#fff;}
+section{padding:4rem 2rem;}
+.section-title{text-align:center;margin-bottom:3rem;}
+.section-title p{color:var(--primary);letter-spacing:3px;font-size:0.8rem;text-transform:uppercase;margin-bottom:0.5rem;}
+.section-title h2{font-size:2rem;color:#1a1a1a;}
+.about{background:var(--light);display:flex;gap:3rem;align-items:center;flex-wrap:wrap;}
+.about-img{flex:1;min-width:260px;height:320px;background:url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600')center/cover;border-radius:4px;}
+.about-text{flex:1;min-width:260px;}
+.about-text h2{font-size:1.8rem;margin-bottom:1rem;color:#1a1a1a;}
+.about-text p{color:#666;line-height:1.8;margin-bottom:1.5rem;}
+.stats{display:flex;gap:2rem;margin-top:1.5rem;}
+.stat h3{font-size:2rem;color:var(--primary);}
+.stat p{font-size:0.85rem;color:#666;}
+.menu{background:#fff;}
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.5rem;max-width:1000px;margin:0 auto;}
+.menu-card{border:1px solid #eee;border-radius:4px;overflow:hidden;transition:transform 0.3s;}
+.menu-card:hover{transform:translateY(-4px);}
+.menu-img{height:180px;background-size:cover;background-position:center;}
+.menu-info{padding:1.2rem;}
+.menu-info h3{font-size:1rem;margin-bottom:0.4rem;color:#1a1a1a;}
+.menu-info p{font-size:0.85rem;color:#888;margin-bottom:0.8rem;line-height:1.6;}
+.menu-footer{display:flex;justify-content:space-between;align-items:center;}
+.price{color:var(--primary);font-weight:700;font-size:1.1rem;}
+.order-btn{background:var(--primary);color:#fff;border:none;padding:0.4rem 1rem;font-size:0.8rem;cursor:pointer;border-radius:2px;}
+.testimonials{background:var(--dark);color:#fff;text-align:center;}
+.testimonials .section-title h2{color:#fff;}
+.reviews{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem;max-width:900px;margin:0 auto;}
+.review{background:#2a2a2a;padding:1.5rem;border-radius:4px;}
+.stars{color:var(--primary);margin-bottom:0.8rem;font-size:1.1rem;}
+.review p{color:#ccc;font-size:0.9rem;line-height:1.7;margin-bottom:1rem;}
+.reviewer{color:var(--primary);font-size:0.85rem;font-weight:600;}
+.contact{background:var(--light);}
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2rem;max-width:900px;margin:0 auto;}
+.contact-item{text-align:center;padding:1.5rem;}
+.contact-icon{font-size:2rem;margin-bottom:1rem;}
+.contact-item h3{color:#1a1a1a;margin-bottom:0.5rem;}
+.contact-item p{color:#666;font-size:0.9rem;line-height:1.7;}
+.reservation{background:#fff;text-align:center;}
+.form{max-width:600px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.form input,.form select{width:100%;padding:0.8rem 1rem;border:1px solid #ddd;font-size:0.9rem;outline:none;}
+.form input:focus,.form select:focus{border-color:var(--primary);}
+.form .full{grid-column:1/-1;}
+.form button{grid-column:1/-1;background:var(--primary);color:#fff;border:none;padding:1rem;font-size:1rem;cursor:pointer;letter-spacing:1px;}
+.form button:hover{background:#b8944e;}
+footer{background:var(--dark);color:#ccc;text-align:center;padding:1.5rem;font-size:0.85rem;}
+footer span{color:var(--primary);}
+</style>
+</head>
+<body>
+<nav>
+  <div class="logo">BELLA VISTA</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#reservation"><button class="btn" style="padding:0.5rem 1.2rem;font-size:0.85rem;">Reserve</button></a></li>
+  </ul>
+</nav>
+<section class="hero">
+  <div class="hero-content">
+    <p>Welcome to Bella Vista</p>
+    <h1>Fine Dining &<br><span>Italian Cuisine</span></h1>
+    <small>Open daily · 12:00 PM - 11:00 PM · New York, USA</small>
+    <div>
+      <button class="btn">Our Menu</button>
+      <button class="btn-outline">Reserve a Table</button>
+    </div>
+  </div>
+</section>
+<section class="about" id="about">
+  <div class="about-img"></div>
+  <div class="about-text">
+    <p style="color:var(--primary);letter-spacing:3px;font-size:0.8rem;text-transform:uppercase;margin-bottom:0.5rem;">Our Story</p>
+    <h2>A Taste of Italy<br>Since 1998</h2>
+    <p>Bella Vista has been serving authentic Italian cuisine for over 25 years. Our chefs bring recipes passed down through generations, using only the finest locally sourced ingredients to create unforgettable dining experiences.</p>
+    <p>Every dish tells a story - from the sun-drenched fields of Tuscany to your table.</p>
+    <div class="stats">
+      <div class="stat"><h3>25+</h3><p>Years of Excellence</p></div>
+      <div class="stat"><h3>80+</h3><p>Menu Items</p></div>
+      <div class="stat"><h3>15K+</h3><p>Happy Customers</p></div>
+    </div>
+  </div>
+</section>
+<section class="menu" id="menu">
+  <div class="section-title">
+    <p>What We Offer</p>
+    <h2>Our Signature Dishes</h2>
+  </div>
+  <div class="menu-grid">
+    <div class="menu-card">
+      <div class="menu-img" style="background-image:url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=400')"></div>
+      <div class="menu-info">
+        <h3>Truffle Pasta</h3>
+        <p>Handmade pasta with black truffle, parmesan, and fresh herbs.</p>
+        <div class="menu-footer"><span class="price">$24</span><button class="order-btn">Order Now</button></div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-img" style="background-image:url('https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400')"></div>
+      <div class="menu-info">
+        <h3>Margherita Pizza</h3>
+        <p>Classic wood-fired pizza with San Marzano tomatoes and mozzarella.</p>
+        <div class="menu-footer"><span class="price">$18</span><button class="order-btn">Order Now</button></div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-img" style="background-image:url('https://images.unsplash.com/photo-1544025162-d76694265947?w=400')"></div>
+      <div class="menu-info">
+        <h3>Grilled Sea Bass</h3>
+        <p>Fresh Atlantic sea bass with lemon butter sauce and grilled vegetables.</p>
+        <div class="menu-footer"><span class="price">$32</span><button class="order-btn">Order Now</button></div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-img" style="background-image:url('https://images.unsplash.com/photo-1551024601-bec78aea704b?w=400')"></div>
+      <div class="menu-info">
+        <h3>Tiramisu</h3>
+        <p>Classic Italian dessert with espresso-soaked ladyfingers and mascarpone.</p>
+        <div class="menu-footer"><span class="price">$10</span><button class="order-btn">Order Now</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="testimonials" id="reviews">
+  <div class="section-title">
+    <p>What People Say</p>
+    <h2>Customer Reviews</h2>
+  </div>
+  <div class="reviews">
+    <div class="review">
+      <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <p>"Absolutely the best Italian restaurant in the city. The truffle pasta is out of this world!"</p>
+      <span class="reviewer">- Sarah M.</span>
+    </div>
+    <div class="review">
+      <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <p>"Romantic atmosphere, exceptional food, and outstanding service. We will definitely be back."</p>
+      <span class="reviewer">- James K.</span>
+    </div>
+    <div class="review">
+      <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <p>"The wood-fired pizza is authentic and delicious. Feels like dining in Italy itself!"</p>
+      <span class="reviewer">- Priya L.</span>
+    </div>
+  </div>
+</section>
+<section class="contact" id="contact">
+  <div class="section-title">
+    <p>Find Us</p>
+    <h2>Contact &amp; Location</h2>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-item">
+      <div class="contact-icon">&#128205;</div>
+      <h3>Address</h3>
+      <p>142 West 65th Street<br>New York, NY 10023</p>
+    </div>
+    <div class="contact-item">
+      <div class="contact-icon">&#128222;</div>
+      <h3>Phone</h3>
+      <p>+1 (212) 555-0192<br>Available daily 10am-10pm</p>
+    </div>
+    <div class="contact-item">
+      <div class="contact-icon">&#128336;</div>
+      <h3>Hours</h3>
+      <p>Mon-Fri: 12pm - 11pm<br>Sat-Sun: 11am - 12am</p>
+    </div>
+    <div class="contact-item">
+      <div class="contact-icon">&#9993;</div>
+      <h3>Email</h3>
+      <p>info@bellavista.com<br>reservations@bellavista.com</p>
+    </div>
+  </div>
+</section>
+<section class="reservation" id="reservation">
+  <div class="section-title">
+    <p>Book a Table</p>
+    <h2>Make a Reservation</h2>
+  </div>
+  <div class="form">
+    <input type="text" placeholder="Your Name">
+    <input type="email" placeholder="Email Address">
+    <input type="date">
+    <select><option>Number of Guests</option><option>1</option><option>2</option><option>3-4</option><option>5+</option></select>
+    <input type="time" class="full">
+    <button class="full">Confirm Reservation</button>
+  </div>
+</section>
+<footer>
+  <p>2025 <span>Bella Vista</span> Restaurant. All rights reserved. Designed with care.</p>
+</footer>
+</body>
+</html>
